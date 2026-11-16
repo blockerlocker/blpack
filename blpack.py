@@ -1,4 +1,4 @@
-import os, json, shutil, urllib.request, zipfile
+import os, json, shutil, urllib.request, zipfile, subprocess
 from pathlib import Path
 from PIL import Image
 
@@ -23,12 +23,7 @@ def get_registry_data(mcversion,registry):
     registry_response = urllib.request.urlopen(f"https://raw.githubusercontent.com/misode/mcmeta/{mcversion}-registries/{registry}/data.json")
     return(json.load(registry_response))
 
-def unpack_client(mcversion,directory,extract_paths):
-    if not Path(directory).is_dir():
-        print("--Setting up temporary directory")
-        shutil.rmtree(directory, ignore_errors=True)
-        Path(directory).mkdir(parents=True, exist_ok=True)
-
+def get_version_info(mcversion):
     print("--Grabbing version manifest")
     version_manifest = json.load(urllib.request.urlopen("https://piston-meta.mojang.com/mc/game/version_manifest_v2.json"))
 
@@ -38,25 +33,56 @@ def unpack_client(mcversion,directory,extract_paths):
         print(f"--{mcversion} does not exist in version manifest!")
         return(None)
 
-    if Path(f"{directory}/{mcversion}.jar").is_file():
-        print(f"--Found {mcversion}.jar")
-    else:
-        print(f"--Downloading {mcversion}.jar")
-        version_info = json.load(urllib.request.urlopen(version["url"]))
-        version_server = version_info["downloads"]["client"]["url"]
-        urllib.request.urlretrieve(version_server,f"{directory}/{mcversion}.jar")
-        json_to_file(version_info,directory,mcversion)
+    return(json.load(urllib.request.urlopen(version["url"])))
 
-    print(f"--Unpacking from {mcversion}.jar")
-    with zipfile.ZipFile(f"{directory}/{mcversion}.jar","r") as jar:
+def unpack_client(mcversion,directory,extract_paths=""):
+    if not Path(directory).is_dir():
+        print("--Setting up temporary directory")
+        shutil.rmtree(directory, ignore_errors=True)
+        Path(directory).mkdir(parents=True, exist_ok=True)
+
+    if Path(f"{directory}/{mcversion}/client.jar").is_file():
+        print(f"--Found {mcversion}/client.jar")
+    else:
+        print(f"--Downloading {mcversion}/client.jar")
+        version_info = get_version_info(mcversion)
+        version_client = version_info["downloads"]["client"]["url"]
+        Path(f"{directory}/{mcversion}").mkdir(parents=True, exist_ok=True)
+        urllib.request.urlretrieve(version_client,f"{directory}/{mcversion}/client.jar")
+
+    print(f"--Unpacking from {mcversion}/client.jar")
+    with zipfile.ZipFile(f"{directory}/{mcversion}/client.jar","r") as jar:
         files_to_extract = [item for item in jar.namelist() if item.startswith(extract_paths) and not extract_paths == ""]
         jar.extractall(path=directory,members=files_to_extract)
 
-def import_config_settings(module):
+def import_libraries(mcversion,directory):
+    if not Path(directory).is_dir():
+        print("--Setting up temporary directory")
+        shutil.rmtree(directory, ignore_errors=True)
+        Path(directory).mkdir(parents=True, exist_ok=True)
+
+    if Path(f"{directory}/libraries").is_dir():
+        print(f"--Found libraries")
+        return
+
+    if Path(f"{directory}/{mcversion}/server.jar").is_file():
+        print(f"--Found {mcversion}/server.jar")
+    else:
+        print(f"--Downloading {mcversion}/server.jar")
+        version_info = get_version_info(mcversion)
+        version_server = version_info["downloads"]["server"]["url"]
+        Path(f"{directory}/{mcversion}").mkdir(parents=True, exist_ok=True)
+        urllib.request.urlretrieve(version_server,f"{directory}/{mcversion}/server.jar")
+
+    subprocess.run(["java",f"-DbundlerRepoDir={directory}","-DbundlerMainClass=net.minecraft.data.Main","-jar",f"{directory}/{mcversion}/server.jar","--help"])
+
+def import_config_settings(module="all"):
     if not Path("blpack_config.json").is_file(): return None
 
     with open("blpack_config.json") as config_json:
         config = json.load(config_json)
+
+    if module == "all": return config
 
     if not module in config: return None
     

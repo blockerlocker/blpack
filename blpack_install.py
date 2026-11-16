@@ -11,7 +11,7 @@ import blpack
 
 MCVERSION = blpack.import_config_version()
 
-config = blpack.import_config_settings(f"{Path(__file__).resolve().parent.name}/{Path(__file__).stem}")
+config = blpack.import_config_settings()
 
 def grab_module(module):
     with open(f"{module}.py", "w", encoding="utf-8") as module_main:
@@ -28,7 +28,12 @@ for module in config_modules:
         grab_module(module)
     run_module(module)
 
-for file in Path("data").iterdir():
-    file_module_name = f"data/{Path(file).name[:-3]}"
-    if file.is_file() and file.suffix.lower() == ".py" and file_module_name not in config_modules:
-        run_module(file_module_name)
+ignore_modules = []
+if "ignore" in config:
+    ignore_modules = config["ignore"]
+
+if not ignore_modules == "all":
+    for file in Path("data").iterdir():
+        file_module_name = f"data/{Path(file).name[:-3]}"
+        if file.is_file() and file.suffix.lower() == ".py" and file_module_name not in config_modules and file_module_name not in ignore_modules:
+            run_module(file_module_name)
