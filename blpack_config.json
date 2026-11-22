@@ -2,7 +2,8 @@
     "version": "latest-snapshot",
     "data/block_in_volume": {
         "volume_input": "",
-        "block_id_input": ""
+        "block_id_input": "",
+        "path_input": ""
     },
     "data/data_registries": {
         "items": ["storage","tag"],

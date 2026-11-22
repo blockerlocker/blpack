@@ -26,3 +26,4 @@ The version of `blpack_config.json` within this repository contains default sett
 | test | Functions for testing certain conditions, returns true or false. Currently only the function `blpack:test/within_world` |
 | texture_map | Creates a map in data storage `blpack:texture_map` that pairs block IDs with corresponding texture paths. |
 | block_in_volume | Used for generating predicates that check whether or not a user-specified block id exists within a user-specified volume. Can also be used to generate a macro function for any arbitrary block id. |
+| block_item_map | Creates a map in data storage `blpack:block_item_map` that pairs item IDs with block IDs. Block ID variants are not yet covered, for example `oak_wall_sign` currently doesn't match anything. |

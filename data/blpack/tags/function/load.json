@@ -1,5 +1,6 @@
 {
     "values": [
+        "blpack:block_item_map/map",
         "blpack:crafted_item/load",
         "blpack:icon/item",
         "blpack:main/load",
