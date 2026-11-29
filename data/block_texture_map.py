@@ -20,7 +20,7 @@ MCVERSION = blpack.import_config_version()
 TEMP_DIR = "temp_blpack"
 
 blpack.remove_paths(TEMP_DIR)
-blpack.remove_paths("data/blpack/function/texture_map")
+blpack.remove_paths("data/blpack/function/map/block_texture.mcfunction")
 
 blpack.unpack_client(MCVERSION,TEMP_DIR,("assets/minecraft/blockstates","assets/minecraft/models/block","assets/minecraft/textures"))
 
@@ -205,8 +205,8 @@ for file in os.listdir(blockstate_dir):
 
         block_map.append({"id":block_id,"main_texture":main_texture,"all_textures":texture_paths})
 
-blpack.string_to_file(f"data modify storage blpack:texture_map all.block set value {block_map}","data/blpack/function/texture_map","block.mcfunction")
-blpack.tag_append("data/blpack/tags/function","load","blpack:texture_map/block")
+blpack.string_to_file(f"data modify storage blpack:block_texture_map all set value {block_map}","data/blpack/function/map","block_texture.mcfunction")
+blpack.tag_append("data/blpack/tags/function","load","blpack:map/block_texture")
 
 blpack.tag_append("data/minecraft/tags/function","load","#blpack:load")
 

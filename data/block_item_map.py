@@ -17,7 +17,7 @@ import blpack
 
 MCVERSION = blpack.import_config_version()
 
-blpack.remove_paths("data/blpack/function/block_item_map")
+blpack.remove_paths("data/blpack/function/map/block_item.mcfunction")
 
 item_list = blpack.get_registry_data(MCVERSION,"item")
 block_list = blpack.get_registry_data(MCVERSION,"block")
@@ -45,7 +45,7 @@ block_item_map.extend([
     {"item": "wheat_seeds", "block": "wheat"}
 ])
 
-blpack.string_to_file(f"data modify storage blpack:block_item_map all set value {block_item_map}","data/blpack/function/block_item_map","map.mcfunction")
-blpack.tag_append("data/blpack/tags/function","load","blpack:block_item_map/map")
+blpack.string_to_file(f"data modify storage blpack:block_item_map all set value {block_item_map}","data/blpack/function/map","block_item.mcfunction")
+blpack.tag_append("data/blpack/tags/function","load","blpack:map/block_item")
 
 blpack.tag_append("data/minecraft/tags/function","load","#blpack:load")

@@ -4,6 +4,8 @@
         "blpack:crafted_item/load",
         "blpack:icon/item",
         "blpack:main/load",
+        "blpack:map/block_item",
+        "blpack:map/block_texture",
         "blpack:mined_block/load",
         "blpack:picked_up_item/load",
         "blpack:registry/biomes",
