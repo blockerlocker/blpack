@@ -19,7 +19,7 @@ MCVERSION = blpack.import_config_version()
 
 DEBUG = False
 
-blpack.remove_paths("data/blpack/function/icon")
+blpack.remove_paths("data/blpack/function/icon/item.mcfunction")
 
 item_list = blpack.get_registry_data(MCVERSION,"item")
 block_list = blpack.get_registry_data(MCVERSION,"block")
@@ -157,8 +157,6 @@ for id in item_list:
 blpack.string_to_file(f"data modify storage blpack:icon all.item set value {item_icons_list}","data/blpack/function/icon","item.mcfunction")
 
 blpack.tag_append("data/blpack/tags/function","load","blpack:icon/item")
-
-blpack.tag_append("data/blpack/tags/function","load","blpack:crafted_item/load")
 blpack.tag_append("data/minecraft/tags/function","load","#blpack:load")
 
 if DEBUG == True: blpack.json_to_file({"values":item_icons_list},"debug","item_icons")
