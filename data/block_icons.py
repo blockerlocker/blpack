@@ -17,7 +17,7 @@ import blpack
 
 MCVERSION = blpack.import_config_version()
 
-DEBUG = True
+DEBUG = False
 
 blpack.remove_paths("data/blpack/function/icon/item.mcfunction")
 
