@@ -15,12 +15,6 @@ if not Path("blpack.py").is_file():
 
 import blpack
 
-combine_non_release_versions = input("Combine preclassic, classic, alpha, and beta updates all into 1.0? (Respond yes or no)\n> ")
-if combine_non_release_versions.lower() in ["y","yes","okay","ok","k","1","true","tru","ye","yeah","alright","sure"]:
-    combine_non_release_versions = True
-else:
-    combine_non_release_versions = False
-
 blpack.remove_paths([
     "data/blpack/function/registry/updates.mcfunction",
     "data/blpack/function/registry/updates_with_items.mcfunction",
@@ -31,6 +25,20 @@ blpack.remove_paths([
     "data/blpack/tags/block/update",
     "data/blpack/tags/entity_type/update"
 ])
+
+config = blpack.import_config_settings(f"{Path(__file__).resolve().parent.name}/{Path(__file__).stem}")
+
+if config == None:
+    config = {
+        "combine_non_release_versions": False,
+        "block": ["storage","tag"],
+        "item": ["storage","tag"],
+        "entity_type": ["storage","tag"],
+        "updates": True,
+        "updates_with_blocks": True,
+        "updates_with_items": True,
+        "updates_with_entities": True
+    }
 
 print("--Grabbing version manifest")
 version_manifest = json.load(urllib.request.urlopen("https://piston-meta.mojang.com/mc/game/version_manifest_v2.json"))
@@ -247,7 +255,7 @@ all_versions[scan_for_version("1.9")]["block_list"].extend(["dragon_wall_head", 
 all_versions[scan_for_version("1.13")]["block_list"].extend(["tall_seagrass", "kelp_plant", "cave_air", "void_air", "bubble_column", "tube_coral_wall_fan", "brain_coral_wall_fan", "bubble_coral_wall_fan", "fire_coral_wall_fan", "horn_coral_wall_fan", "dead_tube_coral_wall_fan", "dead_brain_coral_wall_fan", "dead_bubble_coral_wall_fan", "dead_fire_coral_wall_fan", "dead_horn_coral_wall_fan"])
 all_versions[scan_for_version("1.14")]["block_list"].extend(["potted_cornflower", "potted_lily_of_the_valley", "potted_wither_rose", "potted_bamboo", "bamboo_sapling", "spruce_wall_sign", "birch_wall_sign", "acacia_wall_sign", "jungle_wall_sign", "dark_oak_wall_sign", "sweet_berry_bush"])
 
-if combine_non_release_versions == True:
+if config["combine_non_release_versions"] == True:
     for non_release_version in ['classic_0.24_survival_test', 'alpha_v1.2.0', 'beta_1.0', 'preclassic', 'classic_0.0.12a', 'classic_0.0.14a', 'classic_0.0.19a', 'classic_0.0.20a', 'classic_0.26_survival_test', 'classic_0.28', 'indev_0.31', 'indev', 'infdev', 'alpha_v1.0.1', 'alpha_v1.0.4', 'alpha_v1.0.5', 'alpha_v1.0.6', 'alpha_v1.0.8', 'alpha_v1.0.11', 'alpha_v1.0.14', 'alpha_v1.0.17', 'alpha_v1.1.0', 'alpha_v1.1.1', 'alpha_v1.2.1', 'beta_1.2', 'beta_1.3', 'beta_1.4', 'beta_1.5', 'beta_1.6', 'beta_1.7', 'beta_1.8']:
         if "item_list" in all_versions[scan_for_version(non_release_version)]:
             all_versions[scan_for_version("1.0")]["item_list"].extend(all_versions[scan_for_version(non_release_version)]["item_list"])
@@ -269,38 +277,48 @@ has_blocks_registry = []
 has_entities_registry = []
 for version in all_versions:
     if "item_list" in version and version["item_list"] != None and len(version["item_list"]) > 0:
-        save_tag(version["item_list"],"data/blpack/tags/item/update",version['id'])
+        if "item" in config and "tag" in config["item"]:
+            save_tag(version["item_list"],"data/blpack/tags/item/update",version['id'])
 
-        blpack.string_to_file(f"data modify storage blpack:registry all.update.item.\"{version['id']}\" set value {version["item_list"]}","data/blpack/function/registry/update/item",f"{version['id']}.mcfunction")
-        blpack.tag_append("data/blpack/tags/function","load",f"blpack:registry/update/item/{version['id']}")
+        if "item" in config and "storage" in config["item"]:
+            blpack.string_to_file(f"data modify storage blpack:registry all.update.item.\"{version['id']}\" set value {version["item_list"]}","data/blpack/function/registry/update/item",f"{version['id']}.mcfunction")
+            blpack.tag_append("data/blpack/tags/function","load",f"blpack:registry/update/item/{version['id']}")
 
         has_items_registry.append(version['id'])
     if "block_list" in version and version["block_list"] != None and len(version["block_list"]) > 0:
-        save_tag(version["block_list"],"data/blpack/tags/block/update",version['id'])
+        if "block" in config and "tag" in config["block"]:
+            save_tag(version["block_list"],"data/blpack/tags/block/update",version['id'])
 
-        blpack.string_to_file(f"data modify storage blpack:registry all.update.block.\"{version['id']}\" set value {version["block_list"]}","data/blpack/function/registry/update/block",f"{version['id']}.mcfunction")
-        blpack.tag_append("data/blpack/tags/function","load",f"blpack:registry/update/block/{version['id']}")
+        if "block" in config and "storage" in config["block"]:
+            blpack.string_to_file(f"data modify storage blpack:registry all.update.block.\"{version['id']}\" set value {version["block_list"]}","data/blpack/function/registry/update/block",f"{version['id']}.mcfunction")
+            blpack.tag_append("data/blpack/tags/function","load",f"blpack:registry/update/block/{version['id']}")
 
         has_blocks_registry.append(version['id'])
     if "entity_type_list" in version and version["entity_type_list"] != None and len(version["entity_type_list"]) > 0:
-        save_tag(version["entity_type_list"],"data/blpack/tags/entity_type/update",version['id'])
+        if "entity_type" in config and "tag" in config["entity_type"]:
+            save_tag(version["entity_type_list"],"data/blpack/tags/entity_type/update",version['id'])
 
-        blpack.string_to_file(f"data modify storage blpack:registry all.update.entity_type.\"{version['id']}\" set value {version["entity_type_list"]}","data/blpack/function/registry/update/entity_type",f"{version['id']}.mcfunction")
-        blpack.tag_append("data/blpack/tags/function","load",f"blpack:registry/update/entity_type/{version['id']}")
+        if "entity_type" in config and "storage" in config["entity_type"]:
+            blpack.string_to_file(f"data modify storage blpack:registry all.update.entity_type.\"{version['id']}\" set value {version["entity_type_list"]}","data/blpack/function/registry/update/entity_type",f"{version['id']}.mcfunction")
+            blpack.tag_append("data/blpack/tags/function","load",f"blpack:registry/update/entity_type/{version['id']}")
 
         has_entities_registry.append(version['id'])
     all_registry.append(version['id'])
 
-blpack.string_to_file(f"data modify storage blpack:registry all.updates set value {all_registry}","data/blpack/function/registry","updates.mcfunction")
-blpack.tag_append("data/blpack/tags/function","load","blpack:registry/updates")
+if "updates" in config and config["updates"] == True:
+    blpack.string_to_file(f"data modify storage blpack:registry all.updates set value {all_registry}","data/blpack/function/registry","updates.mcfunction")
+    blpack.tag_append("data/blpack/tags/function","load","blpack:registry/updates")
 
-blpack.string_to_file(f"data modify storage blpack:registry all.updates_with_items set value {has_items_registry}","data/blpack/function/registry","updates_with_items.mcfunction")
-blpack.tag_append("data/blpack/tags/function","load","blpack:registry/updates_with_items")
+if "updates_with_items" in config and config["updates_with_items"] == True:
+    blpack.string_to_file(f"data modify storage blpack:registry all.updates_with_items set value {has_items_registry}","data/blpack/function/registry","updates_with_items.mcfunction")
+    blpack.tag_append("data/blpack/tags/function","load","blpack:registry/updates_with_items")
 
-blpack.string_to_file(f"data modify storage blpack:registry all.updates_with_blocks set value {has_blocks_registry}","data/blpack/function/registry","updates_with_blocks.mcfunction")
-blpack.tag_append("data/blpack/tags/function","load","blpack:registry/updates_with_blocks")
+if "updates_with_blocks" in config and config["updates_with_blocks"] == True:
+    blpack.string_to_file(f"data modify storage blpack:registry all.updates_with_blocks set value {has_blocks_registry}","data/blpack/function/registry","updates_with_blocks.mcfunction")
+    blpack.tag_append("data/blpack/tags/function","load","blpack:registry/updates_with_blocks")
 
-blpack.string_to_file(f"data modify storage blpack:registry all.updates_with_entities set value {has_entities_registry}","data/blpack/function/registry","updates_with_entities.mcfunction")
-blpack.tag_append("data/blpack/tags/function","load","blpack:registry/updates_with_entities")
+if "updates_with_entities" in config and config["updates_with_entities"] == True:
+    blpack.string_to_file(f"data modify storage blpack:registry all.updates_with_entities set value {has_entities_registry}","data/blpack/function/registry","updates_with_entities.mcfunction")
+    blpack.tag_append("data/blpack/tags/function","load","blpack:registry/updates_with_entities")
 
 blpack.tag_append("data/minecraft/tags/function","load","#blpack:load")

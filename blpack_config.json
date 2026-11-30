@@ -1,10 +1,8 @@
 {
     "version": "latest-snapshot",
-    "data/block_in_volume": {
-        "volume_input": "",
-        "block_id_input": "",
-        "path_input": ""
-    },
+    "ignore": [
+        "data/block_in_volume"
+    ],
     "data/data_registries": {
         "items": ["storage","tag"],
         "blocks": ["storage","tag"],
@@ -16,7 +14,16 @@
         "non_mob_entities": ["storage","tag"],
         "mob_effects": ["storage","tag"]
     },
-    "data/update_registries": {},
+    "data/update_registries": {
+        "combine_non_release_versions": false,
+        "block": ["storage","tag"],
+        "item": ["storage","tag"],
+        "entity_type": ["storage","tag"],
+        "updates": true,
+        "updates_with_blocks": true,
+        "updates_with_items": true,
+        "updates_with_entities": true
+    },
     "data/get": [
         "entity_midpoint",
         "entity_name",

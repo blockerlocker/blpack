@@ -15,6 +15,8 @@ if not Path("blpack.py").is_file():
 
 import blpack
 
+MCVERSION = blpack.import_config_version()
+
 blpack.remove_paths([
     "data/blpack/function/registry/biomes.mcfunction",
     "data/blpack/function/registry/block_placing_items.mcfunction",
@@ -48,8 +50,6 @@ if config == None:
         "non_mob_entities": ["storage","tag"],
         "mob_effects": ["storage","tag"]
     }
-
-MCVERSION = blpack.import_config_version()
 
 def export_files(data,storage_name,type=None,tag_name=None):
     if not storage_name in config: return
