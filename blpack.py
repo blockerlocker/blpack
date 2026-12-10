@@ -104,7 +104,7 @@ def import_config_version():
     return get_version(config["version"])
 
 def import_config_modules():
-    if not Path("blpack_config.json").is_file(): return None
+    if not Path("blpack_config.json").is_file(): return []
 
     with open("blpack_config.json") as config_json:
         config = json.load(config_json)
@@ -114,7 +114,7 @@ def import_config_modules():
         if module[:5] == "data/" or module[:7] == "assets/":
             config_modules.append(module)
 
-    if len(config_modules) == 0: return None
+    if len(config_modules) == 0: return []
     
     return config_modules
 
