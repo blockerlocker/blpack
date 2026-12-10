@@ -35,12 +35,7 @@ def get_version_info(mcversion):
 
     return(json.load(urllib.request.urlopen(version["url"])))
 
-def unpack_client(mcversion,directory,extract_paths=""):
-    if not Path(directory).is_dir():
-        print("--Setting up temporary directory")
-        shutil.rmtree(directory, ignore_errors=True)
-        Path(directory).mkdir(parents=True, exist_ok=True)
-
+def get_client(mcversion,directory):
     if Path(f"{directory}/{mcversion}/client.jar").is_file():
         print(f"--Found {mcversion}/client.jar")
     else:
@@ -50,21 +45,7 @@ def unpack_client(mcversion,directory,extract_paths=""):
         Path(f"{directory}/{mcversion}").mkdir(parents=True, exist_ok=True)
         urllib.request.urlretrieve(version_client,f"{directory}/{mcversion}/client.jar")
 
-    print(f"--Unpacking from {mcversion}/client.jar")
-    with zipfile.ZipFile(f"{directory}/{mcversion}/client.jar","r") as jar:
-        files_to_extract = [item for item in jar.namelist() if item.startswith(extract_paths) and not extract_paths == ""]
-        jar.extractall(path=directory,members=files_to_extract)
-
-def import_libraries(mcversion,directory):
-    if not Path(directory).is_dir():
-        print("--Setting up temporary directory")
-        shutil.rmtree(directory, ignore_errors=True)
-        Path(directory).mkdir(parents=True, exist_ok=True)
-
-    if Path(f"{directory}/libraries").is_dir():
-        print(f"--Found libraries")
-        return
-
+def get_server(mcversion,directory):
     if Path(f"{directory}/{mcversion}/server.jar").is_file():
         print(f"--Found {mcversion}/server.jar")
     else:
@@ -74,7 +55,31 @@ def import_libraries(mcversion,directory):
         Path(f"{directory}/{mcversion}").mkdir(parents=True, exist_ok=True)
         urllib.request.urlretrieve(version_server,f"{directory}/{mcversion}/server.jar")
 
-    subprocess.run(["java",f"-DbundlerRepoDir={directory}","-DbundlerMainClass=net.minecraft.data.Main","-jar",f"{directory}/{mcversion}/server.jar","--help"])
+def unpack_client(mcversion,directory,extract_paths=""):
+    get_client(mcversion,directory)
+
+    print(f"--Unpacking from {mcversion}/client.jar")
+    with zipfile.ZipFile(f"{directory}/{mcversion}/client.jar","r") as jar:
+        files_to_extract = [item for item in jar.namelist() if item.startswith(extract_paths) and not extract_paths == ""]
+        jar.extractall(path=directory,members=files_to_extract)
+
+def datagen_reports(mcversion,directory):
+    if Path(f"{directory}/generated").is_dir():
+        print(f"--Found generated")
+        return
+    
+    get_server(mcversion,directory)
+
+    subprocess.run(["java","-DbundlerMainClass=net.minecraft.data.Main","-jar",f"{mcversion}/server.jar","--reports"],cwd=directory)
+
+def datagen_libraries(mcversion,directory):
+    if Path(f"{directory}/libraries").is_dir():
+        print(f"--Found libraries")
+        return
+    
+    get_server(mcversion,directory)
+
+    subprocess.run(["java","-DbundlerMainClass=net.minecraft.data.Main","-jar",f"{mcversion}/server.jar","--help"],cwd=directory)
 
 def import_config_settings(module="all"):
     if not Path("blpack_config.json").is_file(): return None
@@ -112,6 +117,12 @@ def import_config_modules():
     if len(config_modules) == 0: return None
     
     return config_modules
+
+def add_path(path):
+    if not Path(path).is_dir():
+        print(f"--Creating path '{path}'")
+        shutil.rmtree(path, ignore_errors=True)
+        Path(path).mkdir(parents=True, exist_ok=True)
 
 def remove_paths(path_list):
     if isinstance(path_list,str):
