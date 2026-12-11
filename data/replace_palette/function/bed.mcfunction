@@ -1,0 +1,16 @@
+$fill $(region) $(fill)[facing=north,occupied=true,part=head] replace $(replace)[facing=north,occupied=true,part=head] strict
+$fill $(region) $(fill)[facing=north,occupied=true,part=foot] replace $(replace)[facing=north,occupied=true,part=foot] strict
+$fill $(region) $(fill)[facing=north,occupied=false,part=head] replace $(replace)[facing=north,occupied=false,part=head] strict
+$fill $(region) $(fill)[facing=north,occupied=false,part=foot] replace $(replace)[facing=north,occupied=false,part=foot] strict
+$fill $(region) $(fill)[facing=south,occupied=true,part=head] replace $(replace)[facing=south,occupied=true,part=head] strict
+$fill $(region) $(fill)[facing=south,occupied=true,part=foot] replace $(replace)[facing=south,occupied=true,part=foot] strict
+$fill $(region) $(fill)[facing=south,occupied=false,part=head] replace $(replace)[facing=south,occupied=false,part=head] strict
+$fill $(region) $(fill)[facing=south,occupied=false,part=foot] replace $(replace)[facing=south,occupied=false,part=foot] strict
+$fill $(region) $(fill)[facing=west,occupied=true,part=head] replace $(replace)[facing=west,occupied=true,part=head] strict
+$fill $(region) $(fill)[facing=west,occupied=true,part=foot] replace $(replace)[facing=west,occupied=true,part=foot] strict
+$fill $(region) $(fill)[facing=west,occupied=false,part=head] replace $(replace)[facing=west,occupied=false,part=head] strict
+$fill $(region) $(fill)[facing=west,occupied=false,part=foot] replace $(replace)[facing=west,occupied=false,part=foot] strict
+$fill $(region) $(fill)[facing=east,occupied=true,part=head] replace $(replace)[facing=east,occupied=true,part=head] strict
+$fill $(region) $(fill)[facing=east,occupied=true,part=foot] replace $(replace)[facing=east,occupied=true,part=foot] strict
+$fill $(region) $(fill)[facing=east,occupied=false,part=head] replace $(replace)[facing=east,occupied=false,part=head] strict
+$fill $(region) $(fill)[facing=east,occupied=false,part=foot] replace $(replace)[facing=east,occupied=false,part=foot] strict

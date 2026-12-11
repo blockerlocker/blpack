@@ -1,0 +1,16 @@
+$fill $(region) $(fill)[candles=1,lit=true,waterlogged=true] replace $(replace)[candles=1,lit=true,waterlogged=true] strict
+$fill $(region) $(fill)[candles=1,lit=true,waterlogged=false] replace $(replace)[candles=1,lit=true,waterlogged=false] strict
+$fill $(region) $(fill)[candles=1,lit=false,waterlogged=true] replace $(replace)[candles=1,lit=false,waterlogged=true] strict
+$fill $(region) $(fill)[candles=1,lit=false,waterlogged=false] replace $(replace)[candles=1,lit=false,waterlogged=false] strict
+$fill $(region) $(fill)[candles=2,lit=true,waterlogged=true] replace $(replace)[candles=2,lit=true,waterlogged=true] strict
+$fill $(region) $(fill)[candles=2,lit=true,waterlogged=false] replace $(replace)[candles=2,lit=true,waterlogged=false] strict
+$fill $(region) $(fill)[candles=2,lit=false,waterlogged=true] replace $(replace)[candles=2,lit=false,waterlogged=true] strict
+$fill $(region) $(fill)[candles=2,lit=false,waterlogged=false] replace $(replace)[candles=2,lit=false,waterlogged=false] strict
+$fill $(region) $(fill)[candles=3,lit=true,waterlogged=true] replace $(replace)[candles=3,lit=true,waterlogged=true] strict
+$fill $(region) $(fill)[candles=3,lit=true,waterlogged=false] replace $(replace)[candles=3,lit=true,waterlogged=false] strict
+$fill $(region) $(fill)[candles=3,lit=false,waterlogged=true] replace $(replace)[candles=3,lit=false,waterlogged=true] strict
+$fill $(region) $(fill)[candles=3,lit=false,waterlogged=false] replace $(replace)[candles=3,lit=false,waterlogged=false] strict
+$fill $(region) $(fill)[candles=4,lit=true,waterlogged=true] replace $(replace)[candles=4,lit=true,waterlogged=true] strict
+$fill $(region) $(fill)[candles=4,lit=true,waterlogged=false] replace $(replace)[candles=4,lit=true,waterlogged=false] strict
+$fill $(region) $(fill)[candles=4,lit=false,waterlogged=true] replace $(replace)[candles=4,lit=false,waterlogged=true] strict
+$fill $(region) $(fill)[candles=4,lit=false,waterlogged=false] replace $(replace)[candles=4,lit=false,waterlogged=false] strict

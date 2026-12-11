@@ -1,0 +1,16 @@
+$fill $(region) $(fill)[rotation=0] replace $(replace)[rotation=0] strict
+$fill $(region) $(fill)[rotation=1] replace $(replace)[rotation=1] strict
+$fill $(region) $(fill)[rotation=2] replace $(replace)[rotation=2] strict
+$fill $(region) $(fill)[rotation=3] replace $(replace)[rotation=3] strict
+$fill $(region) $(fill)[rotation=4] replace $(replace)[rotation=4] strict
+$fill $(region) $(fill)[rotation=5] replace $(replace)[rotation=5] strict
+$fill $(region) $(fill)[rotation=6] replace $(replace)[rotation=6] strict
+$fill $(region) $(fill)[rotation=7] replace $(replace)[rotation=7] strict
+$fill $(region) $(fill)[rotation=8] replace $(replace)[rotation=8] strict
+$fill $(region) $(fill)[rotation=9] replace $(replace)[rotation=9] strict
+$fill $(region) $(fill)[rotation=10] replace $(replace)[rotation=10] strict
+$fill $(region) $(fill)[rotation=11] replace $(replace)[rotation=11] strict
+$fill $(region) $(fill)[rotation=12] replace $(replace)[rotation=12] strict
+$fill $(region) $(fill)[rotation=13] replace $(replace)[rotation=13] strict
+$fill $(region) $(fill)[rotation=14] replace $(replace)[rotation=14] strict
+$fill $(region) $(fill)[rotation=15] replace $(replace)[rotation=15] strict
