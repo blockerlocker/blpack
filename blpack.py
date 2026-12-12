@@ -118,6 +118,10 @@ def import_config_modules():
     
     return config_modules
 
+def read_json(path):
+    with open(path,"r") as json_file:
+        return json.load(json_file)
+
 def add_path(path):
     if not Path(path).is_dir():
         print(f"--Creating path '{path}'")

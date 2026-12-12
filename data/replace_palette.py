@@ -21,15 +21,15 @@ if not Path("blpack.py").is_file():
 import blpack
 
 MCVERSION = blpack.import_config_version()
-TEMPDIR = "blockerlocker_temp"
+TEMP_DIR = "blpack_temp"
 
 blpack.remove_paths([
     "data/replace_palette"
 ])
 
-blpack.datagen_reports(MCVERSION,TEMPDIR)
+blpack.datagen_reports(MCVERSION,TEMP_DIR)
 
-with open(f"{TEMPDIR}/generated/reports/blocks.json","r") as blocks_json:
+with open(f"{TEMP_DIR}/generated/reports/blocks.json","r") as blocks_json:
     blockstates = json.load(blocks_json)
 
 def replace_function(block_id,function_name):
@@ -64,4 +64,4 @@ replace_function("minecraft:white_banner","banner")
 replace_function("minecraft:white_wall_banner","wall_banner")
 
 
-if CACHE != True: blpack.remove_paths(TEMPDIR)
+if CACHE != True: blpack.remove_paths(TEMP_DIR)
