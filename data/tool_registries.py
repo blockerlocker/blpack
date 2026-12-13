@@ -18,7 +18,10 @@ import blpack
 MCVERSION = blpack.import_config_version()
 TEMP_DIR = "blpack_temp"
 
-blpack.remove_paths("data/blpack/tags/block/needs_wood_tool.json")
+blpack.remove_paths([
+    "data/blpack/tags/block/needs_wood_tool.json",
+    "data/blpack/tags/block/needs_fist.json"
+    ])
 
 blpack.unpack_client(MCVERSION,TEMP_DIR,"data/minecraft/tags/block/mineable/pickaxe.json")
 blpack.unpack_client(MCVERSION,TEMP_DIR,"data/minecraft/tags/block/needs_")
