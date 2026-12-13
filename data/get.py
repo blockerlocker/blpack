@@ -19,7 +19,7 @@ blpack.remove_paths("data/blpack/function/get")
 
 config = blpack.import_config_settings(f"{Path(__file__).resolve().parent.name}/{Path(__file__).stem}")
 
-if config == None:
+if config == {}:
     config = [
         "entity_midpoint",
         "entity_name",

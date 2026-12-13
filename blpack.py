@@ -82,14 +82,14 @@ def datagen_libraries(mcversion,directory):
     subprocess.run(["java","-DbundlerMainClass=net.minecraft.data.Main","-jar",f"{mcversion}/server.jar","--help"],cwd=directory)
 
 def import_config_settings(module="all"):
-    if not Path("blpack_config.json").is_file(): return None
+    if not Path("blpack_config.json").is_file(): return {}
 
     with open("blpack_config.json") as config_json:
         config = json.load(config_json)
 
     if module == "all": return config
 
-    if not module in config: return None
+    if not module in config: return {}
     
     return config[module]
 

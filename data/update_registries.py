@@ -28,7 +28,7 @@ blpack.remove_paths([
 
 config = blpack.import_config_settings(f"{Path(__file__).resolve().parent.name}/{Path(__file__).stem}")
 
-if config == None:
+if config == {}:
     config = {
         "combine_non_release_versions": False,
         "block": ["storage","tag"],
