@@ -1,4 +1,4 @@
-import os, sys, urllib.request, re
+import os, sys, urllib.request
 from pathlib import Path
 
 os.chdir(Path(__file__).resolve().parent.parent)
@@ -36,7 +36,7 @@ wood_tool = [block for block in pickaxe if block not in other_tool]
 blpack.json_to_file({"values":wood_tool},"data/blpack/tags/block","needs_wood_tool")
 
 fist = [block for block in all_blocks if f"minecraft:{block}" not in pickaxe]
-for block in ["bedrock","barrier","command_block","repeating_command_block","chain_command_block","light","jigsaw","structure_block","test_block","test_instance_block","structure_void","air","void_air","cave_air","end_portal_frame","end_portal","end_gateway","nether_portal"]:
+for block in ["bedrock","barrier","command_block","repeating_command_block","chain_command_block","light","jigsaw","structure_block","test_block","test_instance_block","structure_void","air","void_air","cave_air","end_portal_frame","end_portal","end_gateway","nether_portal","water","lava"]:
     fist.remove(block)
 blpack.json_to_file({"values":fist},"data/blpack/tags/block","needs_fist")
 
