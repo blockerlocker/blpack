@@ -19,6 +19,15 @@ MCVERSION = blpack.import_config_version()
 
 TEMP_DIR = "blpack_temp"
 
+config = blpack.import_config_settings(f"{Path(__file__).resolve().parent.name}/{Path(__file__).stem}")
+
+if config == {}:
+    config = {
+        "overworld_blocks": ["storage","tag"],
+        "nether_blocks": ["storage","tag"],
+        "end_blocks": ["storage","tag"]
+    }
+
 def no_namespace(string):
     if string.startswith("minecraft:"): return string[10:]
     else: return (string)
@@ -139,6 +148,6 @@ for ruleset in material_rules:
             worldgen_dict["blocks"][dimension].append(block)
 
 for dimension in worldgen_dict["blocks"]:
-    blpack.json_to_file({"values":worldgen_dict["blocks"][dimension]},f"data/blpack/tags/block",f"{dimension}_blocks")
+    blpack.export_registry(config,worldgen_dict["blocks"][dimension],f"{dimension}_blocks","block")
 
 blpack.remove_paths(TEMP_DIR)
