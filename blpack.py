@@ -213,6 +213,12 @@ def no_namespace(string):
     if string.startswith("minecraft:"): return string[10:]
     else: return (string)
 
+def iterate_list(list,function):
+    new_list = []
+    for item in list:
+        new_list.append(function(item))
+    return new_list
+
 def average_color(file_name):
     total_red = 0
     total_blue = 0
