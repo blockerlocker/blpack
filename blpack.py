@@ -198,6 +198,17 @@ def tag_append(path,tag,append_value):
         with open(file_path, "w") as new_tag_json:
             json.dump(new_tag,new_tag_json,indent=4)
 
+def export_registry(config,data,storage_name,type=None,tag_name=None):
+    if not storage_name in config: return
+    
+    if "storage" in config[storage_name]:
+        string_to_file(f"data modify storage blpack:registry all.{storage_name} set value {data}","data/blpack/function/registry",f"{storage_name}.mcfunction")
+        tag_append("data/blpack/tags/function","load",f"blpack:registry/{storage_name}")
+
+    if "tag" in config[storage_name] and not type == None:
+        if tag_name == None: tag_name = storage_name
+        json_to_file({"values":data},f"data/blpack/tags/{type}",tag_name)
+
 def average_color(file_name):
     total_red = 0
     total_blue = 0
