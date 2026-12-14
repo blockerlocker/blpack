@@ -30,3 +30,4 @@ The version of `blpack_config.json` within this repository contains default sett
 | block_item_map | Creates a map in data storage `blpack:block_item_map` that pairs item IDs with block IDs. Block ID variants are not yet covered, for example `oak_wall_sign` currently doesn't match anything. |
 | replace_palette | Adds several functions for replacing blocks with blockstates without removing their orientations. For example; `/function replace_palette:stair {region:"~ ~ ~ ~9 ~9 ~9",fill:"blue_concrete_stairs",replace:"#stairs"}` will replace all stairs in a 10x10x10 cube with Blue Concrete Stairs, while maintaining all of their existing blockstates. |
 | tool_registries | Adds tags for blocks that can be broken by the player's fist, and blocks that can be broken by a wooden pickaxe. |
+| worldgen_registries | Creates block tags for every block that naturally generates in each dimension, not including blocks found in structures. |
