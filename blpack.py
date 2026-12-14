@@ -209,6 +209,10 @@ def export_registry(config,data,storage_name,type=None,tag_name=None):
         if tag_name == None: tag_name = storage_name
         json_to_file({"values":data},f"data/blpack/tags/{type}",tag_name)
 
+def no_namespace(string):
+    if string.startswith("minecraft:"): return string[10:]
+    else: return (string)
+
 def average_color(file_name):
     total_red = 0
     total_blue = 0
