@@ -1,0 +1,1 @@
+data modify storage blpack:registry all.end_blocks set value ['end_gateway', 'chorus_plant', 'end_stone']

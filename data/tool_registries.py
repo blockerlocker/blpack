@@ -18,7 +18,17 @@ import blpack
 MCVERSION = blpack.import_config_version()
 TEMP_DIR = "blpack_temp"
 
+config = blpack.import_config_settings(f"{Path(__file__).resolve().parent.name}/{Path(__file__).stem}")
+
+if config == {}:
+    config = {
+        "needs_fist": ["storage","tag"],
+        "needs_wood_tool": ["storage","tag"]
+    }
+
 blpack.remove_paths([
+    "data/blpack/function/registry/needs_wood_tool.mcfunction",
+    "data/blpack/function/registry/needs_fist.mcfunction",
     "data/blpack/tags/block/needs_wood_tool.json",
     "data/blpack/tags/block/needs_fist.json"
     ])
@@ -34,14 +44,18 @@ other_tool = blpack.read_json(f"{TEMP_DIR}/data/minecraft/tags/block/needs_diamo
     + blpack.read_json(f"{TEMP_DIR}/data/minecraft/tags/block/needs_iron_tool.json")["values"]\
     + blpack.read_json(f"{TEMP_DIR}/data/minecraft/tags/block/needs_stone_tool.json")["values"]
 
+pickaxe = blpack.iterate_list(pickaxe,blpack.no_namespace)
+other_tool = blpack.iterate_list(other_tool,blpack.no_namespace)
 
 wood_tool = [block for block in pickaxe if block not in other_tool]
-blpack.json_to_file({"values":wood_tool},"data/blpack/tags/block","needs_wood_tool")
+blpack.export_registry(config,wood_tool,"needs_wood_tool","block")
 
-fist = [block for block in all_blocks if f"minecraft:{block}" not in pickaxe]
+
+fist = [block for block in all_blocks if block not in pickaxe]
 for block in ["bedrock","barrier","command_block","repeating_command_block","chain_command_block","light","jigsaw","structure_block","test_block","test_instance_block","structure_void","air","void_air","cave_air","end_portal_frame","end_portal","end_gateway","nether_portal","water","lava"]:
     fist.remove(block)
-blpack.json_to_file({"values":fist},"data/blpack/tags/block","needs_fist")
+blpack.export_registry(config,fist,"needs_fist","block")
+
 
 
 blpack.remove_paths(TEMP_DIR)

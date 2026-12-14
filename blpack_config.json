@@ -29,5 +29,14 @@
         "entity_name",
         "entity_type",
         "marker_pos"
-    ]
+    ],
+    "data/worldgen_registries": {
+        "overworld_blocks": ["storage","tag"],
+        "nether_blocks": ["storage","tag"],
+        "end_blocks": ["storage","tag"]
+    },
+    "data/tool_registries": {
+        "needs_fist": ["storage","tag"],
+        "needs_wood_tool": ["storage","tag"]
+    }
 }
