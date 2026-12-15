@@ -24,7 +24,6 @@ def get_registry_data(mcversion,registry):
     return(json.load(registry_response))
 
 def get_version_info(mcversion):
-    print("--Grabbing version manifest")
     version_manifest = json.load(urllib.request.urlopen("https://piston-meta.mojang.com/mc/game/version_manifest_v2.json"))
 
     version = next((item for item in version_manifest["versions"] if item["id"] == mcversion), None)
@@ -36,20 +35,14 @@ def get_version_info(mcversion):
     return(json.load(urllib.request.urlopen(version["url"])))
 
 def get_client(mcversion,directory):
-    if Path(f"{directory}/{mcversion}/client.jar").is_file():
-        print(f"--Found {mcversion}/client.jar")
-    else:
-        print(f"--Downloading {mcversion}/client.jar")
+    if not Path(f"{directory}/{mcversion}/client.jar").is_file():
         version_info = get_version_info(mcversion)
         version_client = version_info["downloads"]["client"]["url"]
         Path(f"{directory}/{mcversion}").mkdir(parents=True, exist_ok=True)
         urllib.request.urlretrieve(version_client,f"{directory}/{mcversion}/client.jar")
 
 def get_server(mcversion,directory):
-    if Path(f"{directory}/{mcversion}/server.jar").is_file():
-        print(f"--Found {mcversion}/server.jar")
-    else:
-        print(f"--Downloading {mcversion}/server.jar")
+    if not Path(f"{directory}/{mcversion}/server.jar").is_file():
         version_info = get_version_info(mcversion)
         version_server = version_info["downloads"]["server"]["url"]
         Path(f"{directory}/{mcversion}").mkdir(parents=True, exist_ok=True)
@@ -58,24 +51,19 @@ def get_server(mcversion,directory):
 def unpack_client(mcversion,directory,extract_paths=""):
     get_client(mcversion,directory)
 
-    print(f"--Unpacking from {mcversion}/client.jar")
     with zipfile.ZipFile(f"{directory}/{mcversion}/client.jar","r") as jar:
         files_to_extract = [item for item in jar.namelist() if item.startswith(extract_paths) and not extract_paths == ""]
         jar.extractall(path=directory,members=files_to_extract)
 
 def datagen_reports(mcversion,directory):
-    if Path(f"{directory}/generated").is_dir():
-        print(f"--Found generated")
-        return
+    if Path(f"{directory}/generated").is_dir(): return
     
     get_server(mcversion,directory)
 
     subprocess.run(["java","-DbundlerMainClass=net.minecraft.data.Main","-jar",f"{mcversion}/server.jar","--reports"],cwd=directory)
 
 def datagen_libraries(mcversion,directory):
-    if Path(f"{directory}/libraries").is_dir():
-        print(f"--Found libraries")
-        return
+    if Path(f"{directory}/libraries").is_dir(): return
     
     get_server(mcversion,directory)
 
@@ -119,12 +107,13 @@ def import_config_modules():
     return config_modules
 
 def read_json(path):
+    if not Path(path).suffix == ".json":
+        path += ".json"
     with open(path,"r") as json_file:
         return json.load(json_file)
 
 def add_path(path):
     if not Path(path).is_dir():
-        print(f"--Creating path '{path}'")
         shutil.rmtree(path, ignore_errors=True)
         Path(path).mkdir(parents=True, exist_ok=True)
 
