@@ -126,6 +126,8 @@ for dimension in worldgen_dict["biomes"]:
                 feature_string = json.dumps(feature_data)
         
                 for block in block_list:
+                    if block in ["beehive"]: continue
+                    
                     if f"\"minecraft:{block}\"" in feature_string and block not in worldgen_dict["blocks"][dimension]:
                         worldgen_dict["blocks"][dimension].append(block)
 
