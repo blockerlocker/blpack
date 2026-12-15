@@ -123,9 +123,16 @@ def remove_paths(path_list):
 
     for path in path_list:
         if Path(path).exists():
+            path_parent = Path(path).parent
+
             if Path(path).is_dir(): shutil.rmtree(path,ignore_errors=True)
             elif Path(path).is_file(): os.remove(path)
             print(f"--Removed {path}")
+
+            if not any(subpath.is_file() for subpath in path_parent.rglob("*")):
+                shutil.rmtree(path_parent,ignore_errors=True)
+                print(f"--Removed {path_parent}")
+
 
 def string_to_file(string,path,file_name):
     Path(path).mkdir(parents=True, exist_ok=True)
