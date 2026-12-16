@@ -19,7 +19,7 @@ MCVERSION = blpack.import_config_version()
 
 DEBUG = False
 
-blpack.remove_paths("data/blpack/function/icon/item.mcfunction")
+blpack.remove_paths("data/blpack/function/icon/block.mcfunction")
 
 block_list = blpack.get_registry_data(MCVERSION,"block")
 

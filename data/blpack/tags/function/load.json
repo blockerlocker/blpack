@@ -1,7 +1,7 @@
 {
     "values": [
-        "blpack:block_item_map/map",
         "blpack:crafted_item/load",
+        "blpack:icon/block",
         "blpack:icon/item",
         "blpack:main/load",
         "blpack:map/block_item",
@@ -202,7 +202,6 @@
         "blpack:registry/updates_with_blocks",
         "blpack:registry/updates_with_entities",
         "blpack:registry/updates_with_items",
-        "blpack:texture_map/block",
         "blpack:used_item/load"
     ]
 }
