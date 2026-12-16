@@ -137,7 +137,7 @@ for id in block_list:
 
 
     if name in ["structure_void","barrier","hopper"]\
-    or id in ["light","pitcher_plant"]\
+    or id in ["light","pitcher_plant", "sea_pickle"]\
     or name.endswith(("_sign","_spawn_egg")):
         sprite = f"item/{name}"
         atlas = "items"
